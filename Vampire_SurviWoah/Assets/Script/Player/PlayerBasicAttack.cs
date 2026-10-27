@@ -4,11 +4,12 @@ using System.Collections;
 public class PlayerBasicAttack : MonoBehaviour
 {
     [Header("Attack Settings")]
-    [SerializeField] private float attackCooldown = 1.5f;
+    [SerializeField] private float attackCooldown = 3f;
     [SerializeField] private float attackDuration = 0.2f;
 
     [Header("Attack References")]
     [SerializeField] private GameObject slashObject;
+
     void Start()
     {
         slashObject.SetActive(false);

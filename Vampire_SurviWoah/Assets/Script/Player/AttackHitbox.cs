@@ -2,8 +2,18 @@ using UnityEngine;
 
 public class AttackHitbox : MonoBehaviour
 {
-    [Header("Weapon Stats")]
-    [SerializeField] private int damage = 5;
+    [SerializeField] private WeaponData weaponData;
+
+    private Transform playerTransform;
+
+    private void Start()
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            playerTransform = player.transform;
+        }
+    }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -13,7 +23,9 @@ public class AttackHitbox : MonoBehaviour
 
             if (enemyHealth != null)
             {
-                enemyHealth.TakeDamage(damage);
+                Vector3 sourcePos = playerTransform != null ? playerTransform.position : transform.position;
+
+                enemyHealth.TakeDamage(weaponData , sourcePos);
             }
         }
     }

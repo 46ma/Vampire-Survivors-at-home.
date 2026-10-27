@@ -1,0 +1,87 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PlayerHealth : MonoBehaviour
+{
+    [Header("Health Setting")]
+    [SerializeField] private int maxHP = 100;
+    [SerializeField] private int currentHP;
+
+    [Header("I-Frames")]
+    [SerializeField] private float iFrameDuration = 1f;
+    private bool isInvulnerable = false;
+
+    [Header("Visual Effects")]
+    [SerializeField] private HitEffect hitEffect;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private float flashInterval = 0.1f;
+
+    [Header("UI")]
+    [SerializeField] private Image healthBarFill;
+
+    void Start()
+    {
+        currentHP = maxHP;
+        UpdateHelthBar();
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if (isInvulnerable) return;
+
+        isInvulnerable = true;
+        currentHP -= damage;
+        UpdateHelthBar();
+
+        if (hitEffect != null) hitEffect.Flash(damage);
+
+        if (currentHP <= 0)
+        {
+            Die();
+        }
+        else
+        {
+            StartCoroutine(InvulnerabilityRoutine());
+        }
+    }
+
+    private IEnumerator InvulnerabilityRoutine()
+    {
+        Coroutine flashingCoroutine = StartCoroutine(FlashingRoutine());
+
+        yield return new WaitForSeconds(iFrameDuration);
+
+        StopCoroutine(flashingCoroutine);
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.enabled = true;
+        }
+
+        isInvulnerable = false;
+    }
+
+    private IEnumerator FlashingRoutine()
+    {
+        while (true)
+        {
+            if (spriteRenderer != null)
+            {
+                spriteRenderer.enabled = !spriteRenderer.enabled;
+            }
+
+            yield return new WaitForSeconds(flashInterval);
+        }
+    }
+
+    private void Die()
+    {
+        gameObject.SetActive(false);
+    }
+
+    private void UpdateHelthBar()
+    {
+        if (healthBarFill != null) healthBarFill.fillAmount = (float)currentHP / maxHP;
+    }
+}

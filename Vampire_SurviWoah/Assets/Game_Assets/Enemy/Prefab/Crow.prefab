@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 6381200003933414760}
   - component: {fileID: 4607401237749274589}
   - component: {fileID: 4973358988501148007}
+  - component: {fileID: -7733865162044908295}
   m_Layer: 0
   m_Name: Crow
   m_TagString: Enemy
@@ -204,7 +205,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2781559c592829f4b918705a703a4bd2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  moveSpeed: 2
+  enemyData: {fileID: 11400000, guid: 0f11a6882f7716c47858e460030a23a0, type: 2}
   isFacingRight: 0
 --- !u!114 &4607401237749274589
 MonoBehaviour:
@@ -221,6 +222,9 @@ MonoBehaviour:
   spriteRenderer: {fileID: 3538159011562701982}
   flashColor: {r: 1, g: 0, b: 0, a: 1}
   flashDuration: 0.1
+  damagePoolTag: DamageText
+  popupHeightOffset: 1
+  popupTextColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &4973358988501148007
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -233,5 +237,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e636699fe4bb204ba9335a6d2a28783, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxHp: 10
+  enemyData: {fileID: 11400000, guid: 0f11a6882f7716c47858e460030a23a0, type: 2}
   hitEffect: {fileID: 4607401237749274589}
+  deathFadeTime: 0.5
+  spriteRenderer: {fileID: 3538159011562701982}
+--- !u!114 &-7733865162044908295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3490446640977254573}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6a73328d7da34c43b2a88ebda1bf613, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyDamage
+  enemyData: {fileID: 11400000, guid: 0f11a6882f7716c47858e460030a23a0, type: 2}
