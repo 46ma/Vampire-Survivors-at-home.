@@ -16,6 +16,9 @@ public class EnemyHealth : MonoBehaviour
     private EnemyMovement enemyMovement;
     private Collider2D enemyCollider;
 
+    [Header("Drop Settings")]
+    [SerializeField] private string expOrb = "EXP01";
+
     private void Awake()
     {
         enemyMovement = GetComponent<EnemyMovement>();
@@ -78,5 +81,6 @@ public class EnemyHealth : MonoBehaviour
         }
 
         gameObject.SetActive(false);
+        if (expOrb != null) PoolManager.Instance.SpawnFromPool(expOrb, transform.position, Quaternion.identity);
     }
 }
