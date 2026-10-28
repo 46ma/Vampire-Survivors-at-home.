@@ -1,10 +1,15 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 public class LevelManager : MonoBehaviour
 {
     public static LevelManager Instance { get; private set; }
+
+    [Header("Upgrade Database")]
+    private List<UpgradeData> selectedUpgrades = new List<UpgradeData>();
+    [SerializeField] private List<UpgradeData> allUpgrades;
 
     [Header("Level setting")]
     [SerializeField] private int curentLevel = 1;
@@ -14,6 +19,11 @@ public class LevelManager : MonoBehaviour
     [Header("UI Ref")]
     [SerializeField] private Image expBarFill;
     [SerializeField] private TextMeshProUGUI levelText;
+    [SerializeField] private GameObject levelUpPanel;
+    [SerializeField] private Button[] cardButtons; 
+    [SerializeField] private TextMeshProUGUI[] cardNames;     
+    [SerializeField] private TextMeshProUGUI[] cardDescriptions; 
+    [SerializeField] private Image[] cardIcons;
 
     private void Awake()
     {
@@ -26,11 +36,13 @@ public class LevelManager : MonoBehaviour
         CalculateNextLevelExp();
         UpdateEXPBar();
         UpdateLevelText();
+
+        levelUpPanel.SetActive(false);
     }
 
     void CalculateNextLevelExp()
     {
-        expToNextLevel = 30 * curentLevel * 10;
+        expToNextLevel = 30 + curentLevel * 10;
     }
 
     public void AddEXP(int exp)
@@ -47,6 +59,8 @@ public class LevelManager : MonoBehaviour
         curentLevel++;
         currentEXP -= expToNextLevel;
 
+        if (LevelManager.Instance != null) LevelManager.Instance.ShowLevelUpUI();
+
         CalculateNextLevelExp();
         UpdateLevelText();
     }
@@ -62,5 +76,73 @@ public class LevelManager : MonoBehaviour
         {
             levelText.text = "LV. " + curentLevel.ToString();
         }
+    }
+
+    public void ShowLevelUpUI()
+    {
+        Time.timeScale = 0f;
+        levelUpPanel.SetActive(true);
+
+        RollUpgrade();
+    }
+
+    private void RollUpgrade()
+    {
+        selectedUpgrades.Clear();
+        List<UpgradeData> availablePool = new List<UpgradeData>(allUpgrades);
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        PlayerInventory inventory = player.GetComponent<PlayerInventory>();
+
+        foreach (UpgradeData upgrade in allUpgrades)
+        {
+            int currentLevel = inventory.GetUpgradeLevel(upgrade);
+
+            if (currentLevel < upgrade.maxLevel)
+            {
+                availablePool.Add(upgrade);
+            }
+        }
+
+        for (int i = 0; i < 3; i++)
+        {
+            if (availablePool.Count == 0)
+            {
+                cardButtons[i].gameObject.SetActive(false);
+                continue;
+            }
+
+            cardButtons[i].gameObject.SetActive(true);
+
+            int randomIndex = Random.Range(0, availablePool.Count);
+            UpgradeData pickedUpgrade = availablePool[randomIndex];
+
+            selectedUpgrades.Add(pickedUpgrade);
+            availablePool.RemoveAt(randomIndex);
+
+            cardNames[i].text = pickedUpgrade.upgradeName;
+            cardDescriptions[i].text = pickedUpgrade.description;
+            if (pickedUpgrade.icon != null) cardIcons[i].sprite = pickedUpgrade.icon;
+
+            int buttonIndex = i;
+            cardButtons[i].onClick.RemoveAllListeners();
+            cardButtons[i].onClick.AddListener(() => OnUpgradeSelected(selectedUpgrades[buttonIndex]));
+        }
+    }
+
+    private void OnUpgradeSelected(UpgradeData upgrade)
+    {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        PlayerInventory inventory = player.GetComponent<PlayerInventory>();
+        if (inventory != null)
+        {
+            inventory.AddUpgrade(upgrade);
+        }
+
+        upgrade.ApplyUpgrade(player);
+
+        levelUpPanel.SetActive(false);
+        Time.timeScale = 1f;
     }
 }

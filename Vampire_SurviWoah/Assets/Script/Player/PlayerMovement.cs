@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement setting")]
-    [SerializeField] private float moveSpeed = 5f;
+    public float moveSpeed = 5f;
     private Rigidbody2D rb;
     private Vector2 moveInput;
 

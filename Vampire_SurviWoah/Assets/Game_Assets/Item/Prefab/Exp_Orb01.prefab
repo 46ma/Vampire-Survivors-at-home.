@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpGem
   moveSpeed: 8
-  expValue: 100
+  expValue: 10
 --- !u!58 &5999554544752299008
 CircleCollider2D:
   m_ObjectHideFlags: 0

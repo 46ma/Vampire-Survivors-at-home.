@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class PlayerHealth : MonoBehaviour
 {
     [Header("Health Setting")]
-    [SerializeField] private int maxHP = 100;
+    public int maxHP = 100;
     [SerializeField] private int currentHP;
 
     [Header("I-Frames")]
