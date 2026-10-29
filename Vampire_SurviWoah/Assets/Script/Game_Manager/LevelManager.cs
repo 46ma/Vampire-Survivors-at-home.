@@ -25,6 +25,8 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI[] cardDescriptions; 
     [SerializeField] private Image[] cardIcons;
 
+    [SerializeField] private TextMeshProUGUI[] cardLevelTexts;
+
     private void Awake()
     {
         if (Instance == null) Instance = this;
@@ -89,7 +91,7 @@ public class LevelManager : MonoBehaviour
     private void RollUpgrade()
     {
         selectedUpgrades.Clear();
-        List<UpgradeData> availablePool = new List<UpgradeData>(allUpgrades);
+        List<UpgradeData> availablePool = new List<UpgradeData>();
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         PlayerInventory inventory = player.GetComponent<PlayerInventory>();
@@ -98,7 +100,7 @@ public class LevelManager : MonoBehaviour
         {
             int currentLevel = inventory.GetUpgradeLevel(upgrade);
 
-            if (currentLevel < upgrade.maxLevel)
+            if (currentLevel < upgrade.maxLevel && inventory.CanAddNewUpgrade(upgrade))
             {
                 availablePool.Add(upgrade);
             }
@@ -123,6 +125,17 @@ public class LevelManager : MonoBehaviour
             cardNames[i].text = pickedUpgrade.upgradeName;
             cardDescriptions[i].text = pickedUpgrade.description;
             if (pickedUpgrade.icon != null) cardIcons[i].sprite = pickedUpgrade.icon;
+
+            int currentLevel = inventory.GetUpgradeLevel(pickedUpgrade);
+            if (currentLevel == 0)
+            {
+                cardLevelTexts[i].color = Color.yellow;
+                cardLevelTexts[i].text = "New!";
+            }
+            else
+            {
+                cardLevelTexts[i].text = "Lv. " + (currentLevel + 1).ToString();
+            }
 
             int buttonIndex = i;
             cardButtons[i].onClick.RemoveAllListeners();

@@ -4,9 +4,11 @@ using UnityEngine;
 public class StatUpgrade : UpgradeData
 {
     [Header("Stat Bonus")]
-    public float addMoveSpeed;
-    public int addMaxHealth;
-    public float reduceAttackCooldown;
+    [SerializeField] private float addMoveSpeed;
+    [SerializeField] private int addMaxHealth;
+    [SerializeField] private float reduceAttackCooldown;
+    [SerializeField] private float addIFrameDuration;
+    [SerializeField] private float addItemPickUpRadius;
 
     public override void ApplyUpgrade(GameObject player)
     {
@@ -33,6 +35,32 @@ public class StatUpgrade : UpgradeData
                 attack.attackCooldown -= reduceAttackCooldown;
 
                 if (attack.attackCooldown < 0.1f) attack.attackCooldown = 0.1f;
+            }
+
+            // Player's IFram duration
+            if (health != null && addIFrameDuration != 0)
+            {
+                health.iFrameDuration += addIFrameDuration;
+            }
+
+            // Player's item pick up radius
+            if (addItemPickUpRadius != 0)
+            {
+                Transform itemPickUp = player.transform.Find("ItemPickUp");
+
+                if (itemPickUp != null)
+                {
+                    CircleCollider2D pickUpItemColider = itemPickUp.GetComponent<CircleCollider2D>();
+
+                    if (pickUpItemColider != null)
+                    {
+                        pickUpItemColider.radius += addItemPickUpRadius;
+                    }
+                }
+                else
+                {
+                    Debug.Log("Can't find ItemPickUp in player's child");
+                }
             }
         }
     }

@@ -9,7 +9,7 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private int currentHP;
 
     [Header("I-Frames")]
-    [SerializeField] private float iFrameDuration = 1f;
+    public float iFrameDuration = 0.1f;
     private bool isInvulnerable = false;
 
     [Header("Visual Effects")]
