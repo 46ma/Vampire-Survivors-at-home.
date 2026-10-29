@@ -127,6 +127,24 @@ public class LevelManager : MonoBehaviour
             if (pickedUpgrade.icon != null) cardIcons[i].sprite = pickedUpgrade.icon;
 
             int currentLevel = inventory.GetUpgradeLevel(pickedUpgrade);
+
+            if (pickedUpgrade is WeaponUpgrade weaponUpgrade && currentLevel > 0)
+            {
+                int nextLevelIndex = currentLevel - 1;
+                if (nextLevelIndex < weaponUpgrade.levelBonuses.Length)
+                {
+                    cardDescriptions[i].text = weaponUpgrade.levelBonuses[nextLevelIndex].levelDescription;
+                }
+                else
+                {
+                    cardDescriptions[i].text = "Max Level!";
+                }
+            }
+            else
+            {
+                cardDescriptions[i].text = pickedUpgrade.description;
+            }
+
             if (currentLevel == 0)
             {
                 cardLevelTexts[i].color = Color.yellow;
@@ -134,6 +152,7 @@ public class LevelManager : MonoBehaviour
             }
             else
             {
+                cardLevelTexts[i].color = Color.black;
                 cardLevelTexts[i].text = "Lv. " + (currentLevel + 1).ToString();
             }
 

@@ -18,4 +18,6 @@ MonoBehaviour:
   maxLevel: 5
   addMoveSpeed: 0
   addMaxHealth: 0
-  reduceAttackCooldown: 0.5
+  reduceAttackCooldown: 0.1
+  addIFrameDuration: 0
+  addItemPickUpRadius: 0

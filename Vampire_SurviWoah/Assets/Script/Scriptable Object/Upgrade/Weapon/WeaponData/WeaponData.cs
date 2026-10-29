@@ -5,6 +5,7 @@ public class WeaponData : ScriptableObject
 {
     [Header("Base Stats")]
     [SerializeField] private int damage = 5;
+    [SerializeField] private float cooldown = 3f;
 
     [Header("Knockback Settings")]
     [SerializeField] private float knockbackForce = 5f;
@@ -13,4 +14,5 @@ public class WeaponData : ScriptableObject
     public int Damage => damage;
     public float KnockbackForce => knockbackForce;
     public float KnockbackDuration => knockbackDuration;
+    public float Cooldown => cooldown;
 }

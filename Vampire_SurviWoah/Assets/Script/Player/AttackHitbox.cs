@@ -3,6 +3,7 @@ using UnityEngine;
 public class AttackHitbox : MonoBehaviour
 {
     [SerializeField] private WeaponData weaponData;
+    [HideInInspector] public int currentBonusDamage = 0;
 
     private Transform playerTransform;
 
@@ -25,7 +26,7 @@ public class AttackHitbox : MonoBehaviour
             {
                 Vector3 sourcePos = playerTransform != null ? playerTransform.position : transform.position;
 
-                enemyHealth.TakeDamage(weaponData , sourcePos);
+                enemyHealth.TakeDamage(weaponData , sourcePos , currentBonusDamage);
             }
         }
     }

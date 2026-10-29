@@ -25,11 +25,41 @@ public class PlayerInventory : MonoBehaviour
     public UpgradeSlotUI[] statIcons;
     private Dictionary<UpgradeData, UpgradeSlotUI> upgradeToUI = new Dictionary<UpgradeData, UpgradeSlotUI>();
 
+    [Header("Starting Equipment")]
+    public WeaponUpgrade startingWeaponData;
+
     private void Start()
     {
         foreach (UpgradeSlotUI slot in weaponIcons) slot.slotRoot.SetActive(false);
         foreach (UpgradeSlotUI slot in statIcons) slot.slotRoot.SetActive(false);
+
+        if (startingWeaponData != null)
+        {
+
+            RegisterStartingWeapon(startingWeaponData);
+        }
     }
+
+    private void RegisterStartingWeapon(UpgradeData upgrade)
+    {
+        collectedUpgrades.Add(upgrade, 1);
+        UpgradeSlotUI targetSlot = null;
+
+        if (upgrade is WeaponUpgrade && currentWeaponCount < weaponIcons.Length)
+        {
+            targetSlot = weaponIcons[currentWeaponCount];
+            currentWeaponCount++;
+        }
+
+        if (targetSlot != null)
+        {
+            targetSlot.slotRoot.SetActive(true);
+            targetSlot.itemIcon.sprite = upgrade.icon;
+            upgradeToUI.Add(upgrade, targetSlot);
+            UpdateLevelColors(targetSlot, 1);
+        }
+    }
+
 
 
     public void AddUpgrade(UpgradeData upgrade)

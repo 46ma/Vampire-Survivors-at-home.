@@ -29,12 +29,12 @@ public class StatUpgrade : UpgradeData
             }
 
             // Player's cooldown upgrade
-            PlayerBasicAttack attack = player.GetComponent<PlayerBasicAttack>();
+            PlayerWeaponsStats attack = player.GetComponent<PlayerWeaponsStats>();
             if (attack != null && reduceAttackCooldown != 0)
             {
-                attack.attackCooldown -= reduceAttackCooldown;
+                attack.cooldownReduction -= reduceAttackCooldown;
 
-                if (attack.attackCooldown < 0.1f) attack.attackCooldown = 0.1f;
+                if (attack.cooldownReduction < 0.1f) attack.cooldownReduction = 0.1f;
             }
 
             // Player's IFram duration

@@ -12,18 +12,18 @@ public class PlayerMovement : MonoBehaviour
     private Animator anim;
 
     // Ref
-    private PlayerBasicAttack basicAttack;
+    private WeaponController controller;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
-        basicAttack = GetComponent<PlayerBasicAttack>();
+        controller = GetComponent<WeaponController>();
     }
 
     private void Update()
     {
-        if (basicAttack != null && basicAttack.isAttacking) return;
+        if (controller != null && controller.isAttacking) return;
         FlipCharacter();
     }
 

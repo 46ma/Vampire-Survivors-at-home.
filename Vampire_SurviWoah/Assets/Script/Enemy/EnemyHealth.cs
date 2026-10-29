@@ -46,12 +46,14 @@ public class EnemyHealth : MonoBehaviour
         if (enemyCollider != null) enemyCollider.enabled = true;
     }
 
-    public void TakeDamage(WeaponData weapon, Vector3 sourcePosition)
+    public void TakeDamage(WeaponData weapon, Vector3 sourcePosition , int bonusDamage = 0)
     {
-        currentHp -= weapon.Damage;
+        int finalDamage = weapon.Damage + bonusDamage;
+
+        currentHp -= finalDamage;
 
         // Play flash effect
-        if (hitEffect != null) hitEffect.Flash(weapon.Damage);
+        if (hitEffect != null) hitEffect.Flash(finalDamage);
 
         if (weapon.KnockbackForce > 0 && enemyMovement != null)
         {
