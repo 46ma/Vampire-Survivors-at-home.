@@ -35,12 +35,17 @@ public class WeaponUpgrade : UpgradeData
         }
         else
         {
+            int bonusIndex = currentLevel - 2;
+
+            if (bonusIndex < 0 || bonusIndex >= levelBonuses.Length) return;
+
+            WeaponLevelData currentBonus = levelBonuses[bonusIndex];
+
             WeaponController[] allWeapons = player.GetComponentsInChildren<WeaponController>();
             foreach (WeaponController weapon in allWeapons)
             {
                 if (weapon.weaponData == weaponData)
                 {
-                    int bonusIndex = currentLevel - 2;
                     if (bonusIndex >= 0 && bonusIndex < levelBonuses.Length)
                     {
                         weapon.bonusDamage += levelBonuses[bonusIndex].addDamage;
@@ -48,6 +53,18 @@ public class WeaponUpgrade : UpgradeData
                         weapon.bonusProjectileCount += levelBonuses[bonusIndex].addProjectileCount;
                     }
                     break;
+                }
+            }
+
+            RangedWeaponController[] rangedWeapons = player.GetComponentsInChildren<RangedWeaponController>();
+            foreach (RangedWeaponController rangedWeapon in rangedWeapons)
+            {
+                if (rangedWeapon.weaponData == weaponData)
+                {
+                    rangedWeapon.bonusDamage += currentBonus.addDamage;
+                    rangedWeapon.bonusCooldown += currentBonus.reduceCooldown;
+                    rangedWeapon.bonusProjectileCount += currentBonus.addProjectileCount;
+                    return; 
                 }
             }
         }

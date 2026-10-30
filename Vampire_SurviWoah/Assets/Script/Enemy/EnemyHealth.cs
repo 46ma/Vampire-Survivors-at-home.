@@ -32,16 +32,9 @@ public class EnemyHealth : MonoBehaviour
 
     private void OnEnable()
     {
-        if (enemyData != null)
-        {
-            currentHp = enemyData.MaxHp;
-        }
-        if (spriteRenderer != null)
-        {
-            Color resetColor = spriteRenderer.color;
-            resetColor.a = 1f;
-            spriteRenderer.color = resetColor;
-        }
+        if (enemyData != null) currentHp = enemyData.MaxHp;
+
+        if (spriteRenderer != null) spriteRenderer.color = Color.white;
 
         if (enemyCollider != null) enemyCollider.enabled = true;
     }
