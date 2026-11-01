@@ -1,10 +1,27 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+
+[System.Serializable]
+public class LevelSpawnRule
+{
+    public string enemyPoolTag;
+    public int minLevel = 1;
+    public int maxLevel = 10;
+    public int enemiesPerSpawn = 1;
+}
 
 public class EnemySpawner : MonoBehaviour
 {
-    [Header("Spawn Settings")]
-    [SerializeField] private string enemyPoolTag = "Crow";
-    [SerializeField] private float spawnInterval = 1f;
+    [Header("Spawn Rules")]
+    public List<LevelSpawnRule> spawnRules;
+
+    [Header("Spawn frequency Settings")]
+    public float baseSpawnInterval = 2f;
+    public float minSpawnInterval = 0.1f;
+    public float intervalDecreasePerLevel = 0.1f;
+
+    [Header("Spawn Position")]
     [SerializeField] private float spawnOffset = 0.1f;
 
     private Camera mainCam;
@@ -13,14 +30,47 @@ public class EnemySpawner : MonoBehaviour
     {
         mainCam = Camera.main;
 
-        InvokeRepeating(nameof(SpawnEnemy), 1f, spawnInterval);
+        StartCoroutine(SpawnRoutine());
     }
 
-    void SpawnEnemy()
+    private IEnumerator SpawnRoutine()
     {
-        Vector3 spawnPosition = GetRandomPositionOutsideCamera();
+        while (true)
+        {
+            int currentLevel = GetPlayerLevel();
 
-        PoolManager.Instance.SpawnFromPool(enemyPoolTag, spawnPosition, Quaternion.identity);
+            // Spawn frequency
+            float currentInterval = baseSpawnInterval - ((currentLevel - 1) * intervalDecreasePerLevel);
+            currentInterval = Mathf.Max(currentInterval, minSpawnInterval);
+
+            yield return new WaitForSeconds(currentInterval);
+
+            SpawnEnemiesForCurrentLevel(currentLevel);
+        }
+    }
+
+    private void SpawnEnemiesForCurrentLevel(int level)
+    {
+        foreach (LevelSpawnRule rule in spawnRules)
+        {
+            if (level >= rule.minLevel && level <= rule.maxLevel)
+            {
+                for (int i = 0; i < rule.enemiesPerSpawn; i++)
+                {
+                    Vector3 spawnPosition = GetRandomPositionOutsideCamera();
+                    PoolManager.Instance.SpawnFromPool(rule.enemyPoolTag, spawnPosition, Quaternion.identity);
+                }
+            }
+        }
+    }
+
+    private int GetPlayerLevel()
+    {
+        if (LevelManager.Instance != null)
+        {
+            return LevelManager.Instance.GetCurrentLevel();
+        }
+        return 1;
     }
 
     private Vector3 GetRandomPositionOutsideCamera()

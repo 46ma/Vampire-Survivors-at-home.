@@ -177,4 +177,10 @@ public class LevelManager : MonoBehaviour
         levelUpPanel.SetActive(false);
         Time.timeScale = 1f;
     }
+
+    public int GetCurrentLevel()
+    {
+        return curentLevel;
+    }
+
 }
