@@ -25,7 +25,7 @@ public class StatUpgrade : UpgradeData
             PlayerHealth health = player.GetComponent<PlayerHealth>();
             if (health != null && addMaxHealth != 0)
             {
-                health.maxHP += addMaxHealth;
+                health.AddMaxHealth(addMaxHealth);
             }
 
             // Player's cooldown upgrade

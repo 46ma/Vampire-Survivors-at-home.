@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c111fdb31476d54e9d91b9971c04d10, type: 3}
+  m_Name: Poision
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgrade
+  upgradeName: Poison Fruit
+  description: Randomly creates a poison zone.
+  icon: {fileID: -5177731649272192808, guid: 3246fb9ccd1511247a805eb5fd7ea970, type: 3}
+  maxLevel: 5
+  weaponPrefab: {fileID: 4487027567248503577, guid: 77cfa58f3ffab884baa4003946461417, type: 3}
+  weaponData: {fileID: 11400000, guid: a2515ff9492ff8545902f6a905ecb278, type: 2}
+  levelBonuses:
+  - levelDescription: Increases Area of Effect and deals more damage.
+    addDamage: 5
+    reduceCooldown: 0
+    addProjectileCount: 0
+    addArea: 0.25
+  - levelDescription: Increases Area of Effect and weapon projectile.
+    addDamage: 0
+    reduceCooldown: 0
+    addProjectileCount: 1
+    addArea: 0.25
+  - levelDescription: Increases Area of Effect and reduces weapon cooldown.
+    addDamage: 0
+    reduceCooldown: 1
+    addProjectileCount: 0
+    addArea: 0.25
+  - levelDescription: Increases Area of Effect and weapon projectile.
+    addDamage: 0
+    reduceCooldown: 0
+    addProjectileCount: 2
+    addArea: 0.25

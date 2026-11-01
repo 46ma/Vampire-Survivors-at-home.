@@ -1070,6 +1070,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7d1707759e32196468df7028e644a8ef, type: 2}
   - {fileID: 11400000, guid: 0bc37ad9a2a5c5444abee1442d3d1d2c, type: 2}
   - {fileID: 11400000, guid: f03875b4844c53440b5bd5fa11852fcc, type: 2}
+  - {fileID: 11400000, guid: c9079c3067db31948925d318d6021b31, type: 2}
   curentLevel: 1
   currentEXP: 0
   expToNextLevel: 0

@@ -37,5 +37,5 @@ MonoBehaviour:
   - levelDescription: Increases  projectiles and reduces weapon cooldown..
     addDamage: 0
     reduceCooldown: 0.3
-    addProjectileCount: 1
+    addProjectileCount: 3
     addArea: 0

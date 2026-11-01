@@ -80,6 +80,19 @@ public class WeaponUpgrade : UpgradeData
                     return;
                 }
             }
+
+            DropWeaponController[] dropWeapons = player.GetComponentsInChildren<DropWeaponController>();
+            foreach (DropWeaponController dropWeapon in dropWeapons)
+            {
+                if (dropWeapon.weaponData == weaponData)
+                {
+                    dropWeapon.bonusDamage += currentBonus.addDamage;
+                    dropWeapon.bonusCooldown += currentBonus.reduceCooldown;
+                    dropWeapon.bonusProjectileCount += currentBonus.addProjectileCount;
+                    dropWeapon.bonusArea += currentBonus.addArea;
+                    return;
+                }
+            }
         }
     }
 }

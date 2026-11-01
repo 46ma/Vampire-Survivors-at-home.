@@ -26,6 +26,15 @@ public class PlayerHealth : MonoBehaviour
         UpdateHelthBar();
     }
 
+    public void AddMaxHealth(int amount)
+    {
+        maxHP += amount;
+        currentHP += amount;
+
+        UpdateHelthBar();
+    }
+
+
     public void TakeDamage(int damage)
     {
         if (isInvulnerable) return;
