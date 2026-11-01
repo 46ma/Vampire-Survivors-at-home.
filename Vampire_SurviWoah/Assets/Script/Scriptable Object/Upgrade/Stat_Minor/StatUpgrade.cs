@@ -9,6 +9,7 @@ public class StatUpgrade : UpgradeData
     [SerializeField] private float reduceAttackCooldown;
     [SerializeField] private float addIFrameDuration;
     [SerializeField] private float addItemPickUpRadius;
+    [SerializeField] private int healAmount;
 
     public override void ApplyUpgrade(GameObject player)
     {
@@ -23,9 +24,19 @@ public class StatUpgrade : UpgradeData
 
             // Player's Health upgrade
             PlayerHealth health = player.GetComponent<PlayerHealth>();
-            if (health != null && addMaxHealth != 0)
+            if (health != null)
             {
-                health.AddMaxHealth(addMaxHealth);
+                // Max HP
+                if (addMaxHealth != 0)
+                {
+                    health.AddMaxHealth(addMaxHealth);
+                }
+
+                // Heal
+                if (healAmount != 0)
+                {
+                    health.Heal(healAmount);
+                }
             }
 
             // Player's cooldown upgrade

@@ -15,6 +15,7 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private SpriteRenderer spriteRenderer;
     private EnemyMovement enemyMovement;
     private Collider2D enemyCollider;
+    private HoverEnemyMovement hoverEnemyMovement;
 
     [Header("Drop Settings")]
     [SerializeField] private string expOrb = "EXP01";
@@ -22,6 +23,7 @@ public class EnemyHealth : MonoBehaviour
     private void Awake()
     {
         enemyMovement = GetComponent<EnemyMovement>();
+        hoverEnemyMovement = GetComponent<HoverEnemyMovement>();
 
         if (hitEffect == null) hitEffect = GetComponent<HitEffect>();
 
@@ -48,9 +50,16 @@ public class EnemyHealth : MonoBehaviour
         // Play flash effect
         if (hitEffect != null) hitEffect.Flash(finalDamage);
 
-        if (weapon.KnockbackForce > 0 && enemyMovement != null)
+        if (weapon.KnockbackForce > 0)
         {
-            enemyMovement.ApplyKnockback(weapon.KnockbackForce, weapon.KnockbackDuration, sourcePosition);
+            if (enemyMovement != null)
+            {
+                enemyMovement.ApplyKnockback(weapon.KnockbackForce, weapon.KnockbackDuration, sourcePosition);
+            }
+            else if (hoverEnemyMovement != null)
+            {
+                hoverEnemyMovement.ApplyKnockback(weapon.KnockbackForce, weapon.KnockbackDuration, sourcePosition);
+            }
         }
 
         if (currentHp <= 0) Die();

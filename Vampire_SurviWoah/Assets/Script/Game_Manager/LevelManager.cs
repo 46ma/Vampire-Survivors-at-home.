@@ -11,6 +11,9 @@ public class LevelManager : MonoBehaviour
     private List<UpgradeData> selectedUpgrades = new List<UpgradeData>();
     [SerializeField] private List<UpgradeData> allUpgrades;
 
+    [Header("Fallback Upgrade (When Fully Maxed)")]
+    [SerializeField] private StatUpgrade fallbackHealUpgrade;
+
     [Header("Level setting")]
     [SerializeField] private int curentLevel = 1;
     [SerializeField] private int currentEXP = 0;
@@ -93,6 +96,8 @@ public class LevelManager : MonoBehaviour
         selectedUpgrades.Clear();
         List<UpgradeData> availablePool = new List<UpgradeData>();
 
+        List<UpgradeData> newWeaponPool = new List<UpgradeData>();
+
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         PlayerInventory inventory = player.GetComponent<PlayerInventory>();
 
@@ -103,24 +108,51 @@ public class LevelManager : MonoBehaviour
             if (currentLevel < upgrade.maxLevel && inventory.CanAddNewUpgrade(upgrade))
             {
                 availablePool.Add(upgrade);
+
+                if (upgrade is WeaponUpgrade && currentLevel == 0)
+                {
+                    newWeaponPool.Add(upgrade);
+                }
             }
         }
 
+        bool forceNewWeapon = (curentLevel % 5 == 0) && (newWeaponPool.Count > 0);
+
+        UpgradeData guaranteedWeapon = null;
+        if (forceNewWeapon)
+        {
+            int index = Random.Range(0, newWeaponPool.Count);
+            guaranteedWeapon = newWeaponPool[index];
+            availablePool.Remove(guaranteedWeapon);
+        }
+
+        // Random upgrade
         for (int i = 0; i < 3; i++)
         {
-            if (availablePool.Count == 0)
+            UpgradeData pickedUpgrade = null;
+
+            if (i == 0 && forceNewWeapon && guaranteedWeapon != null)
+            {
+                pickedUpgrade = guaranteedWeapon;
+            }
+            else if (availablePool.Count > 0)
+            {
+                int randomIndex = Random.Range(0, availablePool.Count);
+                pickedUpgrade = availablePool[randomIndex];
+                availablePool.RemoveAt(randomIndex);
+            }
+            else if (fallbackHealUpgrade != null)
+            {
+                pickedUpgrade = fallbackHealUpgrade;
+            }
+            else
             {
                 cardButtons[i].gameObject.SetActive(false);
                 continue;
             }
 
             cardButtons[i].gameObject.SetActive(true);
-
-            int randomIndex = Random.Range(0, availablePool.Count);
-            UpgradeData pickedUpgrade = availablePool[randomIndex];
-
             selectedUpgrades.Add(pickedUpgrade);
-            availablePool.RemoveAt(randomIndex);
 
             cardNames[i].text = pickedUpgrade.upgradeName;
             cardDescriptions[i].text = pickedUpgrade.description;
@@ -145,6 +177,12 @@ public class LevelManager : MonoBehaviour
                 cardDescriptions[i].text = pickedUpgrade.description;
             }
 
+            if (pickedUpgrade == fallbackHealUpgrade)
+            {
+                cardLevelTexts[i].color = Color.green;
+                cardLevelTexts[i].text = "Heal";
+            }
+
             if (currentLevel == 0)
             {
                 cardLevelTexts[i].color = Color.yellow;
@@ -166,10 +204,13 @@ public class LevelManager : MonoBehaviour
     {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 
-        PlayerInventory inventory = player.GetComponent<PlayerInventory>();
-        if (inventory != null)
+        if (upgrade != fallbackHealUpgrade)
         {
-            inventory.AddUpgrade(upgrade);
+            PlayerInventory inventory = player.GetComponent<PlayerInventory>();
+            if (inventory != null)
+            {
+                inventory.AddUpgrade(upgrade);
+            }
         }
 
         upgrade.ApplyUpgrade(player);

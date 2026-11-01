@@ -2197,6 +2197,11 @@ MonoBehaviour:
     minLevel: 0
     maxLevel: 20
     enemiesPerSpawn: 1
+  periodicRules:
+  - enemyPoolTag: Bird
+    levelInterval: 5
+    enemiesPerSpawn: 1
+    spawnAtLevelOne: 1
   baseSpawnInterval: 3
   minSpawnInterval: 0.1
   intervalDecreasePerLevel: 0.1
@@ -6819,6 +6824,12 @@ MonoBehaviour:
   - poolTag: EXP01
     initialSize: 200
     prefab: {fileID: 7834927819927917941, guid: 56996fda61a8cf449b84ec975305d712, type: 3}
+  - poolTag: Bird
+    initialSize: 3
+    prefab: {fileID: 172200665097182314, guid: bfb5788cc03ec2b45a776d8016e59247, type: 3}
+  - poolTag: Dango
+    initialSize: 3
+    prefab: {fileID: 7277668876467991596, guid: b598f602bdd9eac4fabc00a44b107778, type: 3}
 --- !u!1 &1327564132
 GameObject:
   m_ObjectHideFlags: 0

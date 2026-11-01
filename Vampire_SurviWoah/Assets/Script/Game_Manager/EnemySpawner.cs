@@ -11,10 +11,21 @@ public class LevelSpawnRule
     public int enemiesPerSpawn = 1;
 }
 
+[System.Serializable]
+public class PeriodicSpawnRule
+{
+    public string enemyPoolTag;
+    public int levelInterval = 5;
+    public int enemiesPerSpawn = 1;
+
+    public bool spawnAtLevelOne = false;
+}
+
 public class EnemySpawner : MonoBehaviour
 {
     [Header("Spawn Rules")]
     public List<LevelSpawnRule> spawnRules;
+    public List<PeriodicSpawnRule> periodicRules;
 
     [Header("Spawn frequency Settings")]
     public float baseSpawnInterval = 2f;
@@ -25,6 +36,8 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private float spawnOffset = 0.1f;
 
     private Camera mainCam;
+
+    private int lastSpawnedPeriodicLevel = 0;
 
     void Start()
     {
@@ -46,6 +59,8 @@ public class EnemySpawner : MonoBehaviour
             yield return new WaitForSeconds(currentInterval);
 
             SpawnEnemiesForCurrentLevel(currentLevel);
+
+            CheckAndSpawnPeriodicEnemies(currentLevel);
         }
     }
 
@@ -62,6 +77,37 @@ public class EnemySpawner : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void CheckAndSpawnPeriodicEnemies(int currentLevel)
+    {
+        if (currentLevel == lastSpawnedPeriodicLevel) return;
+
+        foreach (PeriodicSpawnRule rule in periodicRules)
+        {
+            bool shouldSpawn = false;
+
+            if (currentLevel == 1 && rule.spawnAtLevelOne)
+            {
+                shouldSpawn = true;
+            }
+
+            else if (currentLevel > 1 && currentLevel % rule.levelInterval == 0)
+            {
+                shouldSpawn = true;
+            }
+
+            if (shouldSpawn)
+            {
+                for (int i = 0; i < rule.enemiesPerSpawn; i++)
+                {
+                    Vector3 spawnPos = GetRandomPositionOutsideCamera();
+                    PoolManager.Instance.SpawnFromPool(rule.enemyPoolTag, spawnPos, Quaternion.identity);
+                }
+            }
+        }
+
+        lastSpawnedPeriodicLevel = currentLevel;
     }
 
     private int GetPlayerLevel()

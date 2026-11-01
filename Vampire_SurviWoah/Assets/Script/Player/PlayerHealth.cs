@@ -84,6 +84,18 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+    public void Heal(int healAmount)
+    {
+        currentHP += healAmount;
+
+        if (currentHP > maxHP)
+        {
+            currentHP = maxHP;
+        }
+
+        UpdateHelthBar();
+    }
+
     private void Die()
     {
         gameObject.SetActive(false);
