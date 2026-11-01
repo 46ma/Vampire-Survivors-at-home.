@@ -20,6 +20,8 @@ public class EnemyHealth : MonoBehaviour
     [Header("Drop Settings")]
     [SerializeField] private string expOrb = "EXP01";
 
+    public EnemyData EnemyData => enemyData;
+
     private void Awake()
     {
         enemyMovement = GetComponent<EnemyMovement>();

@@ -1071,6 +1071,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 0bc37ad9a2a5c5444abee1442d3d1d2c, type: 2}
   - {fileID: 11400000, guid: f03875b4844c53440b5bd5fa11852fcc, type: 2}
   - {fileID: 11400000, guid: c9079c3067db31948925d318d6021b31, type: 2}
+  fallbackHealUpgrade: {fileID: 11400000, guid: b830a95c374acbb47840045ebf1c8125, type: 2}
   curentLevel: 1
   currentEXP: 0
   expToNextLevel: 0
@@ -2195,7 +2196,15 @@ MonoBehaviour:
   spawnRules:
   - enemyPoolTag: Crow
     minLevel: 0
-    maxLevel: 20
+    maxLevel: 50
+    enemiesPerSpawn: 1
+  - enemyPoolTag: Skull_Ghost
+    minLevel: 22
+    maxLevel: 50
+    enemiesPerSpawn: 2
+  - enemyPoolTag: Eye_Demon
+    minLevel: 7
+    maxLevel: 50
     enemiesPerSpawn: 1
   periodicRules:
   - enemyPoolTag: Bird
@@ -2204,8 +2213,8 @@ MonoBehaviour:
     spawnAtLevelOne: 1
   baseSpawnInterval: 3
   minSpawnInterval: 0.1
-  intervalDecreasePerLevel: 0.1
-  spawnOffset: 0.5
+  intervalDecreasePerLevel: 0.15
+  spawnOffset: 0.25
 --- !u!1 &414943986
 GameObject:
   m_ObjectHideFlags: 0
@@ -6830,6 +6839,15 @@ MonoBehaviour:
   - poolTag: Dango
     initialSize: 3
     prefab: {fileID: 7277668876467991596, guid: b598f602bdd9eac4fabc00a44b107778, type: 3}
+  - poolTag: Skull_Ghost
+    initialSize: 200
+    prefab: {fileID: 7820570793173295018, guid: e17829584832dd54cbbd9ef90afa9a50, type: 3}
+  - poolTag: Eye_Demon
+    initialSize: 200
+    prefab: {fileID: 1782929394196996139, guid: 64fd67e64c6f2524388eaff1b1d7a3fa, type: 3}
+  - poolTag: EXP02
+    initialSize: 200
+    prefab: {fileID: 1388680423670430375, guid: eec8aec7d85133f429a608e5510f91fb, type: 3}
 --- !u!1 &1327564132
 GameObject:
   m_ObjectHideFlags: 0

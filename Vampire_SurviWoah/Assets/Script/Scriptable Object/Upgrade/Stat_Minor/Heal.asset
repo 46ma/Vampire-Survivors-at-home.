@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf226007d16c16c4290bbdb9646ad739, type: 3}
   m_Name: Heal
   m_EditorClassIdentifier: Assembly-CSharp::StatUpgrade
-  upgradeName: 
-  description: 
-  icon: {fileID: 0}
+  upgradeName: Heal
+  description: Heal 50 health.
+  icon: {fileID: -7912392564065992838, guid: 3246fb9ccd1511247a805eb5fd7ea970, type: 3}
   maxLevel: 1
   addMoveSpeed: 0
   addMaxHealth: 0
   reduceAttackCooldown: 0
   addIFrameDuration: 0
   addItemPickUpRadius: 0
+  healAmount: 50

@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Crow
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   maxHp: 10
-  moveSpeed: 2
+  moveSpeed: 1
   damageToPlayer: 5

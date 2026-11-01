@@ -95,11 +95,12 @@ public class LevelManager : MonoBehaviour
     {
         selectedUpgrades.Clear();
         List<UpgradeData> availablePool = new List<UpgradeData>();
-
         List<UpgradeData> newWeaponPool = new List<UpgradeData>();
 
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         PlayerInventory inventory = player.GetComponent<PlayerInventory>();
+
+        bool isWeaponMilestone = (curentLevel % 5 == 0);
 
         foreach (UpgradeData upgrade in allUpgrades)
         {
@@ -107,23 +108,31 @@ public class LevelManager : MonoBehaviour
 
             if (currentLevel < upgrade.maxLevel && inventory.CanAddNewUpgrade(upgrade))
             {
-                availablePool.Add(upgrade);
+                bool isNewWeapon = (upgrade is WeaponUpgrade && currentLevel == 0);
 
-                if (upgrade is WeaponUpgrade && currentLevel == 0)
+                if (isNewWeapon)
                 {
                     newWeaponPool.Add(upgrade);
+                }
+                else
+                {
+                    availablePool.Add(upgrade);
                 }
             }
         }
 
         bool forceNewWeapon = (curentLevel % 5 == 0) && (newWeaponPool.Count > 0);
-
         UpgradeData guaranteedWeapon = null;
+        
         if (forceNewWeapon)
         {
             int index = Random.Range(0, newWeaponPool.Count);
             guaranteedWeapon = newWeaponPool[index];
-            availablePool.Remove(guaranteedWeapon);
+            newWeaponPool.RemoveAt(index);
+        }
+        if (isWeaponMilestone)
+        {
+            availablePool.AddRange(newWeaponPool);
         }
 
         // Random upgrade
