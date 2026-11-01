@@ -51,3 +51,4 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8096366827918916017, guid: e5a8db1e8eec6e54ba8eb7341693a40e, type: 3}
   firePoint: {fileID: 9126149420439811377}
   weaponSprite: {fileID: 8736465661926426332, guid: e5a8db1e8eec6e54ba8eb7341693a40e, type: 3}
+  targetingMode: 0

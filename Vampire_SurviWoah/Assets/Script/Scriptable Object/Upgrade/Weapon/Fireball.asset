@@ -12,10 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c111fdb31476d54e9d91b9971c04d10, type: 3}
   m_Name: Fireball
   m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgrade
-  upgradeName: 
-  description: 
-  icon: {fileID: 0}
-  maxLevel: 1
-  weaponPrefab: {fileID: 0}
-  weaponData: {fileID: 0}
-  levelBonuses: []
+  upgradeName: Infernal Staff
+  description: Randomly fires a fireball at an enemy.
+  icon: {fileID: 2229239602938984668, guid: 3246fb9ccd1511247a805eb5fd7ea970, type: 3}
+  maxLevel: 5
+  weaponPrefab: {fileID: 8285915656371622020, guid: 0d4f4bc0d83ca5143865d15ef0f19d48, type: 3}
+  weaponData: {fileID: 11400000, guid: 1cb2210ebc8f09d4dafcd53c0f6215f2, type: 2}
+  levelBonuses:
+  - levelDescription: Reduces your weapon cooldown.
+    addDamage: 0
+    reduceCooldown: 5
+    addProjectileCount: 0
+  - levelDescription: Increases weapon projectiles.
+    addDamage: 0
+    reduceCooldown: 0
+    addProjectileCount: 1
+  - levelDescription: Reduces your weapon cooldown.
+    addDamage: 0
+    reduceCooldown: 5
+    addProjectileCount: 0
+  - levelDescription: Increases weapon damage and projectiles..
+    addDamage: 20
+    reduceCooldown: 0
+    addProjectileCount: 1

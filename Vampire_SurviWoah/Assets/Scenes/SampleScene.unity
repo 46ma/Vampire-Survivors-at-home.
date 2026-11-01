@@ -352,6 +352,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
   weaponData: {fileID: 11400000, guid: 0c864b4b27864f04cabeb6b92f858c9e, type: 2}
+  currentBonusDamage: 0
 --- !u!61 &48215028
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -939,6 +940,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackHitbox
   weaponData: {fileID: 11400000, guid: 0c864b4b27864f04cabeb6b92f858c9e, type: 2}
+  currentBonusDamage: 0
 --- !u!1 &158827891
 GameObject:
   m_ObjectHideFlags: 0
@@ -1065,6 +1067,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b2f2ba8099b931c49a98538175abe8a2, type: 2}
   - {fileID: 11400000, guid: 9264609c36c6d1144a82ff48e42f7bd7, type: 2}
   - {fileID: 11400000, guid: 8b9fa4e31c2579d49b053c1c803e14de, type: 2}
+  - {fileID: 11400000, guid: 7d1707759e32196468df7028e644a8ef, type: 2}
   curentLevel: 1
   currentEXP: 0
   expToNextLevel: 0

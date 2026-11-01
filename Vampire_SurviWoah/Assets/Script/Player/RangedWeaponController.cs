@@ -1,6 +1,12 @@
 using UnityEngine;
 using System.Collections;
 
+public enum TargetingMode
+{
+    RandomEnemy,
+    ClosestEnemy
+}
+
 public class RangedWeaponController : MonoBehaviour
 {
     [Header("Weapon Settings")]
@@ -17,6 +23,8 @@ public class RangedWeaponController : MonoBehaviour
 
     [Header("Visual")]
     public SpriteRenderer weaponSprite;
+
+    public TargetingMode targetingMode = TargetingMode.ClosestEnemy;
 
     private void Start()
     {
@@ -45,7 +53,7 @@ public class RangedWeaponController : MonoBehaviour
 
             for (int i = 0; i < shotsToFire; i++)
             {
-                ShootRandomEnemy();
+                ShootTarget();
 
                 if (shotsToFire > 1)
                     yield return new WaitForSeconds(0.1f);
@@ -53,14 +61,36 @@ public class RangedWeaponController : MonoBehaviour
         }
     }
 
-    private void ShootRandomEnemy()
+    private void ShootTarget()
     {
         GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
         if (enemies.Length == 0) return;
 
-        GameObject randomEnemy = enemies[Random.Range(0, enemies.Length)];
+        GameObject targetEnemy = null;
 
-        FaceTarget(randomEnemy.transform.position);
+        if (targetingMode == TargetingMode.RandomEnemy)
+        {
+            targetEnemy = enemies[Random.Range(0, enemies.Length)];
+        }
+        else if (targetingMode == TargetingMode.ClosestEnemy)
+        {
+            float minDistance = Mathf.Infinity;
+            Vector3 currentPos = transform.position;
+
+            foreach (GameObject enemy in enemies)
+            {
+                float distance = Vector2.Distance(currentPos, enemy.transform.position);
+                if (distance < minDistance)
+                {
+                    minDistance = distance;
+                    targetEnemy = enemy;
+                }
+            }
+        }
+
+        if (targetEnemy == null) return;
+
+        FaceTarget(targetEnemy.transform.position);
 
         if (projectilePrefab != null)
         {
@@ -70,10 +100,11 @@ public class RangedWeaponController : MonoBehaviour
             IProjectile projectileScript = proj.GetComponent<IProjectile>();
             if (projectileScript != null)
             {
-                projectileScript.Setup(randomEnemy.transform, weaponData, bonusDamage);
+                projectileScript.Setup(targetEnemy.transform, weaponData, bonusDamage);
             }
         }
     }
+
 
     private void FaceTarget(Vector3 targetPos)
     {
