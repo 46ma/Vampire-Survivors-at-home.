@@ -12,10 +12,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c111fdb31476d54e9d91b9971c04d10, type: 3}
   m_Name: MagicBullet
   m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgrade
-  upgradeName: 
-  description: 
-  icon: {fileID: 0}
-  maxLevel: 1
-  weaponPrefab: {fileID: 0}
-  weaponData: {fileID: 0}
-  levelBonuses: []
+  upgradeName: Shiny Stone
+  description: '"Fires a magic bullet at the nearest enemy.'
+  icon: {fileID: 9170550030639138119, guid: 3246fb9ccd1511247a805eb5fd7ea970, type: 3}
+  maxLevel: 5
+  weaponPrefab: {fileID: 2125516181760703265, guid: d04c407a90e9c1341ac823fbd1cc7835, type: 3}
+  weaponData: {fileID: 11400000, guid: c7575ab3d75b8b846be35465a6c5746e, type: 2}
+  levelBonuses:
+  - levelDescription: Increases weapon damage.
+    addDamage: 10
+    reduceCooldown: 0
+    addProjectileCount: 0
+    addArea: 0
+  - levelDescription: Reduces your weapon cooldown.
+    addDamage: 0
+    reduceCooldown: 0.3
+    addProjectileCount: 0
+    addArea: 0
+  - levelDescription: Increases weapon damage and projectiles..
+    addDamage: 10
+    reduceCooldown: 0
+    addProjectileCount: 1
+    addArea: 0
+  - levelDescription: Increases  projectiles and reduces weapon cooldown..
+    addDamage: 0
+    reduceCooldown: 0.3
+    addProjectileCount: 1
+    addArea: 0

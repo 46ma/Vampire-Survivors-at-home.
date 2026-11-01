@@ -86,7 +86,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 4
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2919561729656131953, guid: 03c61d517b0058a41987283f9d15c655, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -241,6 +241,7 @@ MonoBehaviour:
   hitEffect: {fileID: 4607401237749274589}
   deathFadeTime: 0.5
   spriteRenderer: {fileID: 3538159011562701982}
+  expOrb: EXP01
 --- !u!114 &-7733865162044908295
 MonoBehaviour:
   m_ObjectHideFlags: 0

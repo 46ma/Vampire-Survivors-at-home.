@@ -7,6 +7,7 @@ public class WeaponLevelData
     public int addDamage;
     public float reduceCooldown;
     public int addProjectileCount;
+    public float addArea;
 }
 
 [CreateAssetMenu(fileName = "NewWeaponUpgrade" , menuName = "Upgrades/Weapon Upgrade")]
@@ -65,6 +66,18 @@ public class WeaponUpgrade : UpgradeData
                     rangedWeapon.bonusCooldown += currentBonus.reduceCooldown;
                     rangedWeapon.bonusProjectileCount += currentBonus.addProjectileCount;
                     return; 
+                }
+            }
+
+            AuraWeaponController[] auraWeapons = player.GetComponentsInChildren<AuraWeaponController>();
+            foreach (AuraWeaponController auraWeapon in auraWeapons)
+            {
+                if (auraWeapon.weaponData == weaponData)
+                {
+                    auraWeapon.bonusDamage += currentBonus.addDamage;
+                    auraWeapon.bonusCooldown += currentBonus.reduceCooldown;
+                    auraWeapon.bonusArea += currentBonus.addArea;
+                    return;
                 }
             }
         }

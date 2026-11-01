@@ -1068,6 +1068,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9264609c36c6d1144a82ff48e42f7bd7, type: 2}
   - {fileID: 11400000, guid: 8b9fa4e31c2579d49b053c1c803e14de, type: 2}
   - {fileID: 11400000, guid: 7d1707759e32196468df7028e644a8ef, type: 2}
+  - {fileID: 11400000, guid: 0bc37ad9a2a5c5444abee1442d3d1d2c, type: 2}
+  - {fileID: 11400000, guid: f03875b4844c53440b5bd5fa11852fcc, type: 2}
   curentLevel: 1
   currentEXP: 0
   expToNextLevel: 0
@@ -2189,8 +2191,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 523a28bc832386a43962479aaf95ea7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  enemyPoolTag: Crow
-  spawnInterval: 2.5
+  spawnRules:
+  - enemyPoolTag: Crow
+    minLevel: 0
+    maxLevel: 20
+    enemiesPerSpawn: 1
+  baseSpawnInterval: 3
+  minSpawnInterval: 0.1
+  intervalDecreasePerLevel: 0.1
   spawnOffset: 0.5
 --- !u!1 &414943986
 GameObject:
@@ -6092,7 +6100,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!1 &1112375986
 GameObject:
@@ -6802,7 +6810,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PoolManager
   pools:
   - poolTag: Crow
-    initialSize: 30
+    initialSize: 100
     prefab: {fileID: 3490446640977254573, guid: 5eadf1dfe581dac4497f830f03876a3d, type: 3}
   - poolTag: DamageText
     initialSize: 100
@@ -7401,7 +7409,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 8793639957104055765, guid: 576183a241128594bbfa9b962f4e7e14, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -7626,8 +7634,13 @@ MonoBehaviour:
     - {fileID: 394680935}
     - {fileID: 1066361906}
   - slotRoot: {fileID: 77562983}
-    itemIcon: {fileID: 727742526}
-    levelIndicators: []
+    itemIcon: {fileID: 77562985}
+    levelIndicators:
+    - {fileID: 727742526}
+    - {fileID: 294180770}
+    - {fileID: 2138188729}
+    - {fileID: 1413426114}
+    - {fileID: 2032693076}
   - slotRoot: {fileID: 803275825}
     itemIcon: {fileID: 803275827}
     levelIndicators:
