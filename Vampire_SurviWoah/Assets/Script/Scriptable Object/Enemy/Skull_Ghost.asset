@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Skull_Ghost
   m_EditorClassIdentifier: Assembly-CSharp::EnemyData
   maxHp: 50
-  moveSpeed: 4
-  damageToPlayer: 20
+  moveSpeed: 2.5
+  damageToPlayer: 15

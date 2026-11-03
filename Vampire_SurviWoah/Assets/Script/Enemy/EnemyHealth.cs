@@ -70,6 +70,8 @@ public class EnemyHealth : MonoBehaviour
     private void Die()
     {
         if (enemyCollider != null) enemyCollider.enabled = false;
+        if (GameManager.Instance != null) GameManager.Instance.AddKill();
+
         StartCoroutine(DieFade());
     }
 

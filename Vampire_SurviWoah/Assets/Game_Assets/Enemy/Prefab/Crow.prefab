@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 4607401237749274589}
   - component: {fileID: 4973358988501148007}
   - component: {fileID: -7733865162044908295}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Crow
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -254,4 +254,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c6a73328d7da34c43b2a88ebda1bf613, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyDamage
-  enemyData: {fileID: 11400000, guid: 0f11a6882f7716c47858e460030a23a0, type: 2}

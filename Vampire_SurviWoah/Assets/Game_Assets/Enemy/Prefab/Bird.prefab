@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 8235261951372337387}
   - component: {fileID: 4417494826040725060}
   - component: {fileID: 1263134172628166389}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Bird
   m_TagString: Enemy
   m_Icon: {fileID: 0}
